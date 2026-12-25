@@ -1,0 +1,19 @@
+<header class="topbar">
+  <a routerLink="/" class="brand">Shop<span>AI</span></a>
+  <nav>
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Catalogue</a>
+    <a routerLink="/cart" routerLinkActive="active">Panier ({{ cart.count() }})</a>
+    @if (auth.isLoggedIn()) {
+      <a routerLink="/orders" routerLinkActive="active">Mes commandes</a>
+      <button class="link" (click)="auth.logout()">Déconnexion</button>
+    } @else {
+      <a routerLink="/login" routerLinkActive="active">Connexion</a>
+    }
+  </nav>
+</header>
+
+<main>
+  <router-outlet />
+</main>
+
+<app-chat-panel />

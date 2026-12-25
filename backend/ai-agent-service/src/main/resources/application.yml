@@ -1,0 +1,36 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: ai-agent-service
+  ai:
+    anthropic:
+      api-key: ${ANTHROPIC_API_KEY:}
+      chat:
+        options:
+          model: ${ANTHROPIC_MODEL:claude-sonnet-5-5}
+          max-tokens: 1024
+          temperature: 0.3
+    # Mémoire de conversation : MessageWindowChatMemory en mémoire (auto-configurée).
+    # Plusieurs instances -> spring-ai-starter-model-chat-memory-repository-jdbc.
+    mcp:
+      client:
+        name: shop-agent
+        type: SYNC
+        request-timeout: 20s
+        toolcallback:
+          enabled: true
+        streamable-http:
+          connections:
+            product:
+              url: ${PRODUCT_SERVICE_URL:http://localhost:8082}
+            stock:
+              url: ${STOCK_SERVICE_URL:http://localhost:8083}
+
+services:
+  order-url: ${ORDER_SERVICE_URL:http://localhost:8084}
+
+logging:
+  level:
+    org.springframework.ai.chat.client.advisor: DEBUG   # trace prompts / réponses (désactiver en prod)
